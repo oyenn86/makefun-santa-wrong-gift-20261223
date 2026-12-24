@@ -1,7 +1,17 @@
-import os
+from pathlib import Path
 
-LINE = "Ho ho—sorry! The elves let autocorrect run my nice list, so your toy train became a toe drain, and I delivered it with total confidence."
+EXCUSE = (
+    "Ho ho—oops! The elves sorted gifts by vibes, not names—"
+    "so you got Grandpa's nose-hair trimmer, "
+    "and he's now riding your glitter unicorn."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+
+def main() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(EXCUSE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
